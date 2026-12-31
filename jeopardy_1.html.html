@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeopardy Showdown: New Year's Bash</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap');
+:root{--navy:#080d1c;--navy2:#111a2d;--gold:#f5ce78;--gold2:#b98737;--mag:#e52d78;--teal:#2bd4c5;--silver:#dce4ed;--white:#fff9ed;--muted:#aeb9c8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--navy);color:var(--white);font-family:Inter,Arial,sans-serif}body{overflow-x:hidden}
+#stage{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#25314a 0%,#10192b 42%,#070b17 80%)}
+#stage:before,#stage:after{content:"";position:fixed;z-index:-1;top:-35vh;width:42vw;height:120vh;pointer-events:none;opacity:.16;filter:blur(13px);background:linear-gradient(180deg,transparent 0%,#f5ce78 48%,transparent 100%);transform-origin:top;animation:spot 8s ease-in-out infinite alternate}
+#stage:before{left:4vw;transform:rotate(28deg)}#stage:after{right:4vw;background:linear-gradient(180deg,transparent,#2bd4c5,transparent);transform:rotate(-28deg);animation-delay:-4s}
+@keyframes spot{to{transform:rotate(48deg);opacity:.08}}
+#fireworks{position:fixed;inset:0;z-index:-1;pointer-events:none}.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px 2px currentColor;animation:burst 2.8s ease-out infinite;opacity:0}.spark:nth-child(3n){color:var(--mag);background:var(--mag)}.spark:nth-child(3n+1){color:var(--teal);background:var(--teal)}@keyframes burst{0%{opacity:0;transform:scale(.2)}12%{opacity:1}65%{opacity:.8;transform:scale(1.7)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
+.confetti{position:fixed;top:-15px;width:7px;height:12px;z-index:8;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+.paisley{position:fixed;inset:12px;pointer-events:none;z-index:1;border:1px solid #b9873740;outline:1px solid #b9873718;outline-offset:5px;mask-image:linear-gradient(#000,transparent 28%,transparent 72%,#000);opacity:.5}
+.screen{display:none;min-height:100vh;position:relative;z-index:2;padding:clamp(18px,3vw,42px);animation:arrive .45s ease both}.screen.active{display:flex;flex-direction:column}@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,h3,.display{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}button,input,select{font:inherit}button{cursor:pointer}
+.brand{font:800 clamp(12px,1.5vw,17px) "Barlow Condensed",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--teal)}
+.gold{color:var(--gold)}.teal{color:var(--teal)}.mag{color:var(--mag)}
+.title-screen{justify-content:center;align-items:center;text-align:center}.disco{position:absolute;right:12%;top:7%;width:clamp(64px,10vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 0 2%,#dfe7ef 3% 5%,transparent 6%),repeating-linear-gradient(0deg,transparent 0 13px,#ffffffa8 14px 16px,transparent 17px 25px),repeating-linear-gradient(90deg,#d7e0e8 0 12px,#78899c 13px 15px,#f8f2df 16px 25px);background-color:#aebac7;border:2px solid #f5ce78;box-shadow:0 0 32px #dce4ed88,0 0 70px #dce4ed30,inset -12px -10px 18px #26364a;animation:spin 18s linear infinite}.disco:before{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px dotted #f5ce78a8}.disco:after{content:"";position:absolute;inset:44%;border-radius:50%;background:#111a2d;border:2px solid #f5ce78}@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{position:relative;padding:clamp(22px,5vw,55px) clamp(20px,5vw,75px);border:3px solid var(--gold);outline:1px solid #f5ce7880;outline-offset:8px;background:linear-gradient(135deg,#141b2b,#080d1c 70%);box-shadow:0 0 30px #f5ce7820,inset 0 0 25px #f5ce7810;max-width:1000px}
+.marquee:before,.marquee:after{content:"✦  •  ✦  •  ✦  •  ✦  •  ✦";display:block;color:var(--gold);font-size:12px;letter-spacing:.7em;animation:blink 1.5s steps(2) infinite}.marquee:after{margin-top:25px}@keyframes blink{50%{opacity:.28}}
+h1.main-title{font-size:clamp(2.2rem,7.4vw,6.4rem);line-height:1.04;margin:20px 0 12px;text-shadow:4px 5px 0 #7b3a3c,0 0 24px #f5ce7850;letter-spacing:-.04em}.subtitle{font:800 clamp(17px,2.4vw,25px) "Barlow Condensed";letter-spacing:.28em;color:var(--silver);text-transform:uppercase}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#151421;padding:14px 25px;font:900 18px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;box-shadow:4px 4px 0 #8d632d;transition:.18s}.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8d632d}.btn.alt{background:transparent;color:var(--gold);box-shadow:none}.btn.tealbtn{border-color:var(--teal);background:var(--teal);box-shadow:4px 4px 0 #117c7a}.btn.small{font-size:14px;padding:8px 12px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.clock{margin-top:32px;color:var(--gold);font:800 clamp(18px,3vw,30px) "Barlow Condensed";letter-spacing:.22em}.clock span{font-family:"Alfa Slab One";font-size:1.2em}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}.topbar h2{font-size:clamp(1.4rem,3vw,2.5rem);margin:0}.teams-setup{width:min(900px,100%);margin:auto}.setup-intro{text-align:center;margin-bottom:25px}.team-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.team-entry{border:1px solid #b9873766;background:#10192b;padding:15px;display:flex;gap:10px;align-items:center}.team-entry input{min-width:0;width:100%;background:#070d1a;color:white;border:1px solid #566274;padding:10px}.team-entry input[type=color]{width:44px;height:42px;padding:2px;flex:none}.setup-controls{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:22px 0}
+.board-head{text-align:center;margin-bottom:16px}.board-head h2{margin:0;color:var(--gold);font-size:clamp(1.6rem,3vw,2.6rem)}.score-strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0 20px}.score-chip{border:1px solid var(--team);border-top:4px solid var(--team);background:#111a2d;padding:9px 14px;min-width:140px;text-align:center}.score-chip b{display:block;font:800 15px "Barlow Condensed";letter-spacing:.08em}.score-chip strong{font:400 24px "Alfa Slab One";color:var(--gold)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1vw,12px);width:min(1300px,100%);margin:auto}.cat{min-height:72px;background:#111a2d;border:1px solid var(--gold2);display:grid;place-items:center;text-align:center;padding:8px;color:var(--silver);font:800 clamp(13px,1.5vw,20px) "Barlow Condensed";letter-spacing:.09em;text-transform:uppercase;box-shadow:inset 0 0 12px #f5ce7810}.tile{min-height:clamp(65px,10vh,115px);border:1px solid #e6bd6b;background:linear-gradient(145deg,#2a2b32,#121a2c 68%);color:var(--gold);font:400 clamp(22px,3vw,40px) "Alfa Slab One";text-shadow:0 0 12px #f5ce7870;box-shadow:inset 0 0 0 3px #9b743a30,0 3px 10px #0008;position:relative;transition:.2s}.tile:before{content:"";position:absolute;inset:5px;border:1px dotted #d9b56a55;pointer-events:none}.tile:not(:disabled):hover{transform:scale(1.035);background:linear-gradient(145deg,#634b2d,#1a2636);box-shadow:0 0 22px #f5ce7855}.tile.used{color:#525968;background:#101522;border-color:#303746;text-shadow:none;box-shadow:none;cursor:default}.tile.daily:after{content:"DAILY DOUBLE";position:absolute;bottom:5px;left:0;right:0;text-align:center;font:800 9px "Barlow Condensed";letter-spacing:.16em;color:var(--mag)}
+.board-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:#030711ed}.modal.show{display:flex;animation:fade .2s}@keyframes fade{from{opacity:0}to{opacity:1}}
+.question-card{width:100%;height:100%;min-height:100vh;border:0;outline:0;outline-offset:0;background:radial-gradient(ellipse at center,#1c2b42,#0b1120 70%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(22px,5vw,60px);position:relative;animation:flip .42s cubic-bezier(.2,.8,.2,1)}@keyframes flip{from{transform:rotateX(-15deg) scale(.8);opacity:.3}to{transform:none;opacity:1}}
+.q-meta{font:800 18px "Barlow Condensed";letter-spacing:.2em;color:var(--teal);text-transform:uppercase}.q-points{font:400 clamp(14px,1.4vw,19px) "Barlow Condensed";letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:8px}.q-text{font:700 clamp(23px,3.5vw,42px)/1.28 "Barlow Condensed";max-width:850px;margin:22px auto}.q-answer{font:700 clamp(20px,2.5vw,30px) "Barlow Condensed";color:var(--teal);padding:16px;border-top:1px solid #2bd4c566;margin:10px 0;display:none}.timer-wrap{display:none}.timer-wrap svg{transform:rotate(-90deg);width:100%;height:100%}.timer-wrap circle{fill:none;stroke-width:5}.timer-wrap .track{stroke:#344052}.timer-wrap .progress{stroke:var(--mag);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:0;transition:stroke-dashoffset .8s linear}.timer-num{position:absolute;inset:0;display:grid;place-items:center;font:800 22px "Barlow Condensed"}.q-controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}.wager-box{display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px}.wager-box input{width:100px;padding:10px;background:#070d1a;color:white;border:1px solid var(--gold)}
+.score-tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px}.score-tools select,.score-tools input{background:#10192b;border:1px solid #68758a;color:white;padding:9px}.score-tools input{width:90px}
+.final-list{width:min(750px,100%);margin:22px auto}.rank{display:flex;align-items:center;gap:14px;border-bottom:1px solid #f5ce7850;padding:14px;font:800 22px "Barlow Condensed"}.rank .place{color:var(--gold);font:400 28px "Alfa Slab One";width:45px}.rank .pts{margin-left:auto;color:var(--teal);font:400 22px "Alfa Slab One"}
+.winner-screen{justify-content:center;text-align:center}.winner-screen h2{font-size:clamp(2.3rem,7vw,5.8rem);color:var(--gold);text-shadow:0 0 28px #f5ce7866;margin:12px}.winner-screen .happy{font:900 clamp(22px,4vw,40px) "Barlow Condensed";letter-spacing:.2em;color:var(--teal)}
+@media(max-width:700px){.screen{padding:17px}.board{gap:5px}.cat{min-height:62px;font-size:12px;padding:4px}.tile{min-height:58px;font-size:21px}.score-chip{min-width:105px;padding:6px}.score-chip strong{font-size:19px}.paisley{inset:5px}.disco{right:5%;top:4%}}
+.q-timer{position:relative;width:96px;height:96px;margin:10px auto}.q-timer svg{width:100%;height:100%;transform:rotate(-90deg)}.q-timer circle{fill:none;stroke-width:6}.q-timer span{position:absolute;inset:0;display:grid;place-items:center;font:700 34px "Barlow Condensed",sans-serif;color:#f5ce78}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="fireworks"></div><div class="paisley"></div>
+<section id="titleScreen" class="screen active title-screen">
+ <div class="disco"></div>
+ <div class="marquee"><div class="brand gold">Ladies & gentlemen, get ready</div><h1 class="main-title">JEOPARDY<br><span class="gold">SHOWDOWN</span></h1><div class="subtitle">New Year's Bash · 2027</div></div>
+ <div class="clock">THE YEAR TURNS IN <span id="countdown">2027</span></div>
+ <div class="actions"><button class="btn" onclick="goSetup()">Start the Show</button><button class="btn alt" onclick="toggleSound()" id="muteBtn">Sound: On</button></div>
+</section>
+<section id="setupScreen" class="screen">
+ <div class="topbar"><div class="brand">The contestants</div><button class="btn alt small" onclick="showScreen('titleScreen')">Back</button></div>
+ <div class="teams-setup"><div class="setup-intro"><h2 class="gold">Choose your teams</h2><p class="small">Set up 2 to 6 teams. Give each team a name and a signature color.</p></div>
+ <div class="setup-controls"><label>Number of teams <select id="teamCount" onchange="buildTeamInputs()"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+ <div class="team-form" id="teamInputs"></div><div class="actions"><button class="btn" onclick="startGame()">Enter the Showdown</button></div></div>
+</section>
+<section id="boardScreen" class="screen">
+ <div class="topbar"><div><div class="brand">Jeopardy Showdown · New Year's Bash</div><h2 class="gold">Choose your challenge</h2></div><div class="row"><button class="btn alt small" onclick="toggleSound()" id="muteBtn2">Sound: On</button><button class="btn alt small" onclick="finishGame()">End Game</button></div></div>
+ <div class="score-strip" id="scoreStrip"></div><div class="brand" id="roundStatus" style="text-align:center;margin:-7px 0 14px;color:var(--teal)">ROUND SCOREBOARD · SCORES UPDATE AFTER EVERY QUESTION</div>
+ <div class="board" id="gameBoard"></div>
+ <div class="board-footer"><button class="btn alt small" onclick="undo()">Undo last score change</button></div>
+ <div class="score-tools"><select id="scoreTeam"></select><input id="scoreAmount" type="number" value="100" step="50" aria-label="Points"><button class="btn small" onclick="manualScore(1)">Add points</button><button class="btn alt small" onclick="undo()">Undo</button></div>
+ <div class="small" style="text-align:center">Host keys: Space = reveal answer · ←/→ = switch team · 1–6 = award correct to that team · Shift+1–6 = mark incorrect · Esc = close.</div>
+</section>
+<section id="winnerScreen" class="screen winner-screen">
+ <div class="brand">The final scoreboard</div><h2>WHAT A NIGHT!</h2><div class="happy">HAPPY NEW YEAR 2027</div><div id="ranking" class="final-list"></div><div class="actions"><button class="btn" onclick="location.reload()">Play Again</button></div>
+</section>
+</div>
+<div class="modal" id="questionModal"><div class="question-card">
+ <div class="q-meta" id="qCategory"></div><div class="q-points" id="qPoints"></div>
+ 
+ <div class="q-timer"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" stroke="#ffffff22"/><circle id="timerRing" cx="36" cy="36" r="32" stroke="#2bd4c5" stroke-dasharray="201"/></svg><span id="timerNum">60</span></div>
+ <div class="q-text" id="qText"></div><div class="q-answer" id="qAnswer"></div>
+ <div class="wager-box" id="wagerBox"></div>
+ <div class="q-controls"><button class="btn" id="revealBtn" onclick="revealAnswer()">Reveal Answer</button><button class="btn alt" onclick="closeQuestion()">Close</button></div>
+ <div class="q-controls" id="awardControls"></div>
+ </div></div>
+<script>
+// EDITABLE QUESTION BANK: each row is [clue, accepted answer]. Values are in the board row order.
+const QUESTION_BANK = [
+ {category:"Bollywood", questions:[
+  ["Which actor is known as the 'King of Bollywood'?","Shah Rukh Khan"],
+  ["In which film does the character Rancho appear?","3 Idiots"],
+  ["Who played Geet in Jab We Met?","Kareena Kapoor"],
+  ["Which 2023 Shah Rukh Khan film features the song 'Chaleya'?","Jawan"],
+  ["Who directed the 1957 epic film Mother India?","Mehboob Khan"]
+ ]},
+ {category:"Indian Food", questions:[
+  ["Which spice gives many traditional biryanis their golden color and aroma?","Saffron (also turmeric accepted if the host allows)"],
+  ["Dhokla is a popular snack associated with which Indian state?","Gujarat"],
+  ["What is the main ingredient in the South Indian dish appam?","Fermented rice batter (often with coconut milk)"],
+  ["Which lentil is traditionally used to make dal makhani?","Whole black urad (black gram)"],
+  ["What is the name of the Kashmiri tea often served pink?","Noon chai (Kashmiri pink tea)"]
+ ]},
+ {category:"Famous Indians", questions:[
+  ["Who was India's first woman Prime Minister?","Indira Gandhi"],
+  ["Which Indian mathematician is famous for work on number theory and partitions?","Srinivasa Ramanujan"],
+  ["Who founded the Indian Space Research Organisation's predecessor, INCOSPAR?","Vikram Sarabhai"],
+  ["Which Indian-born author wrote The God of Small Things?","Arundhati Roy"],
+  ["Who became the first Indian to win an individual Olympic gold medal?","Abhinav Bindra"]
+ ]},
+ {category:"Cricket", questions:[
+  ["How many players from one team are on the field in a standard cricket match?","11"],
+  ["What does LBW stand for?","Leg before wicket"],
+  ["Which Indian cricketer is nicknamed 'The Wall'?","Rahul Dravid"],
+  ["Who was India's captain when it won the 1983 Cricket World Cup?","Kapil Dev"],
+  ["Which bowler took all 10 wickets in an innings in a Test match in 1999?","Anil Kumble"]
+ ]},
+ {category:"Geography", questions:[
+  ["What is the capital of Rajasthan?","Jaipur"],
+  ["Which river is often called the 'Dakshin Ganga'?","Godavari"],
+  ["Which Indian state has the longest coastline?","Gujarat"],
+  ["What is the highest mountain peak located entirely within India?","Nanda Devi"],
+  ["Which strait separates India and Sri Lanka?","Palk Strait"]
+ ]},
+ {category:"Music & Dance", questions:[
+  ["Which classical dance form is most closely associated with Tamil Nadu?","Bharatanatyam"],
+  ["What pair of hand drums is central to Hindustani classical music?","Tabla"],
+  ["Who composed the song 'Jai Ho' from Slumdog Millionaire?","A. R. Rahman"],
+  ["Which sitar maestro taught George Harrison of the Beatles?","Ravi Shankar"],
+  ["Which shehnai maestro was awarded the Bharat Ratna in 2001?","Ustad Bismillah Khan"]
+ ]}
+];
+const VALUES=[100,300,500,800,1000];
+let teams=[],used=new Set(),dailyKey="",current=null,history=[],timer=null,timeLeft=30,soundOn=true,audioCtx=null;
+const $=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function goSetup(){buildTeamInputs();showScreen('setupScreen');sound('select')}
+function buildTeamInputs(){let n=+$('teamCount').value,defaults=['Team A','Team B','Team C','Team D','Team E','Team F'],colors=['#e5b85c','#2bd4c5','#e52d78','#a9c7e8','#f18f5b','#b4d77b'];$('teamInputs').innerHTML='';for(let i=0;i<n;i++){let d=document.createElement('div');d.className='team-entry';d.innerHTML=`<input aria-label="Team ${i+1} name" id="teamName${i}" value="${defaults[i]}"><input type="color" aria-label="Team ${i+1} color" id="teamColor${i}" value="${colors[i]}">`; $('teamInputs').appendChild(d)}}
+function startGame(){teams=[];let n=+$('teamCount').value;for(let i=0;i<n;i++)teams.push({name:$('teamName'+i).value.trim()||'Team '+(i+1),color:$('teamColor'+i).value,score:0});used.clear();history=[];dailyKey=Math.floor(Math.random()*6)+'-'+Math.floor(Math.random()*5);renderBoard();showScreen('boardScreen');sound('winner');}
+function renderBoard(){let strip=$('scoreStrip');strip.innerHTML='';$('scoreTeam').innerHTML='';teams.forEach((t,i)=>{let d=document.createElement('div');d.className='score-chip';d.style.setProperty('--team',t.color);d.innerHTML=`<b>${escapeHtml(t.name)}</b><strong>${t.score}</strong>`;strip.appendChild(d);let o=document.createElement('option');o.value=i;o.textContent=t.name;$('scoreTeam').appendChild(o)});let board=$('gameBoard');board.innerHTML='';QUESTION_BANK.forEach(c=>{let el=document.createElement('div');el.className='cat';el.textContent=c.category;board.appendChild(el)});VALUES.forEach((v,r)=>QUESTION_BANK.forEach((c,col)=>{let key=col+'-'+r,btn=document.createElement('button');btn.className='tile'+(used.has(key)?' used':'');btn.disabled=used.has(key);btn.textContent=used.has(key)?'—':v;btn.onclick=()=>openQuestion(col,r,false);board.appendChild(btn)}))}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function openQuestion(col,row,isFinal){let key=col+'-'+row;current={key,col,row,isFinal,points:VALUES[row],daily:!isFinal&&key===dailyKey&&!used.has(key),wagers:{}};let q=isFinal?{category:'Final Jeopardy',questions:[["Which Indian mathematician is known for the 1913 letter to G. H. Hardy that led to a celebrated collaboration?","Srinivasa Ramanujan"]]}:QUESTION_BANK[col];$('qCategory').textContent=q.category+(current.daily?' · DAILY DOUBLE':'');$('qPoints').textContent=isFinal?'FINAL JEOPARDY':(current.daily?'DAILY DOUBLE · '+VALUES[row]:VALUES[row]+' POINTS');$('qText').textContent=q.questions[row][0];$('qAnswer').textContent='ANSWER: '+q.questions[row][1];$('qAnswer').style.display='none';$('revealBtn').style.display='inline-block';$('awardControls').innerHTML='';$('wagerBox').style.display=isFinal?'flex':'none';$('wagerBox').innerHTML='';if(isFinal){$('qText').textContent=q.questions[0][0];$('revealBtn').textContent='Reveal Answer & Wagers';teams.forEach((t,i)=>{let wrap=document.createElement('label');wrap.style.color=t.color;wrap.innerHTML=escapeHtml(t.name)+' <input type="number" min="0" max="'+Math.max(0,t.score)+'" value="0" id="finalWager'+i+'">';$('wagerBox').appendChild(wrap)})}else $('revealBtn').textContent='Reveal Answer';$('questionModal').classList.add('show');sound('select');startTimer()}
+function revealAnswer(){stopTimer();$('qAnswer').style.display='block';$('revealBtn').style.display='none';$('awardControls').innerHTML='';if(current.isFinal){teams.forEach((t,i)=>{let w=Math.max(0,Math.min(t.score,Number($('finalWager'+i).value)||0));let wrap=document.createElement('div');wrap.style.display='flex';wrap.style.flexDirection='column';wrap.style.alignItems='center';let label=document.createElement('span');label.textContent=t.name+' · wager '+w;label.style.color=t.color;let buttons=document.createElement('div');buttons.className='q-controls';let yes=document.createElement('button');yes.className='btn small';yes.textContent='Correct';yes.onclick=()=>finalScore(i,w,true);let no=document.createElement('button');no.className='btn alt small';no.textContent='Incorrect';no.onclick=()=>finalScore(i,w,false);buttons.append(yes,no);wrap.append(label,buttons);$('awardControls').appendChild(wrap)})}else{teams.forEach((t,i)=>{let b=document.createElement('button');b.className='btn small';b.style.borderColor=t.color;b.textContent=t.name+' +'+(current.daily?'wager':current.points);b.onclick=()=>award(i,true);$('awardControls').appendChild(b);let wrong=document.createElement('button');wrong.className='btn alt small';wrong.textContent=t.name+' · no points';wrong.onclick=()=>award(i,false);$('awardControls').appendChild(wrong)})}}
+function award(i,correct){let pts=current.daily?Math.max(0,Number(prompt('Daily Double wager for '+teams[i].name+' (max '+Math.max(0,teams[i].score||current.points*2)+')',current.points))||0):current.points;pts=Math.min(pts,Math.max(current.points*2,teams[i].score+current.points*2));if(correct)changeScore(i,pts);used.add(current.key);sound(correct?'correct':'wrong');closeQuestion();renderBoard()}
+function finalScore(i,w,correct){let el=$('finalWager'+i);if(el.dataset.done==='1')return;el.dataset.done='1';if(correct)changeScore(i,w);sound(correct?'correct':'wrong');let buttons=$('awardControls').querySelectorAll('button');let group=el.closest('label');if(group)group.style.opacity='.5';if(teams.every((t,j)=>$('finalWager'+j).dataset.done==='1')){setTimeout(finishGame,650)}}
+function changeScore(i,delta){history.push({i,delta});teams[i].score+=delta;renderBoard()}
+function manualScore(sign){let i=+$('scoreTeam').value,n=Number($('scoreAmount').value)||0;changeScore(i,sign*n);sound(sign>0?'correct':'wrong')}
+function undo(){let h=history.pop();if(!h)return;teams[h.i].score-=h.delta;renderBoard();sound('select')}
+function closeQuestion(){stopTimer();$('questionModal').classList.remove('show');current=null}
+function startTimer(){stopTimer();timeLeft=60;updateTimer();timer=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){stopTimer();sound('timer')}},1000)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function updateTimer(){$('timerNum').textContent=timeLeft;$('timerRing').style.strokeDashoffset=201*(1-timeLeft/60)}
+function openFinal(){current={key:'final',isFinal:true};openQuestion(0,0,true)}
+function finishGame(){closeQuestion();let sorted=teams.slice().sort((a,b)=>b.score-a.score);$('ranking').innerHTML='';sorted.forEach((t,i)=>{let d=document.createElement('div');d.className='rank';d.innerHTML=`<span class="place">${i+1}</span><span style="color:${t.color}">${escapeHtml(t.name)}</span><span class="pts">${t.score} pts</span>`;$('ranking').appendChild(d)});showScreen('winnerScreen');confetti(180);sound('winner')}
+function sound(kind){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let notes={select:[440,.09,'sine'],correct:[660,.13,'triangle'],wrong:[170,.22,'sawtooth'],timer:[280,.3,'square'],winner:[523,.15,'triangle']};let [f,d,type]=notes[kind]||notes.select;[0,1,2].forEach((j)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f*(kind==='winner'?[1,1.25,1.5][j]:1);g.gain.setValueAtTime(.0001,audioCtx.currentTime+j*.11);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+j*.11+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+j*.11+d);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+j*.11);o.stop(audioCtx.currentTime+j*.11+d+.03)})}catch(e){}}
+function toggleSound(){soundOn=!soundOn;['muteBtn','muteBtn2'].forEach(id=>{if($(id))$(id).textContent='Sound: '+(soundOn?'On':'Off')});if(soundOn)sound('select')}
+function confetti(n){for(let i=0;i<n;i++){let d=document.createElement('i');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=['#f5ce78','#e52d78','#2bd4c5','#dce4ed'][i%4];d.style.animationDuration=(3+Math.random()*5)+'s';d.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),8500)}}
+function fireworks(){let f=$('fireworks');for(let i=0;i<45;i++){let s=document.createElement('i');s.className='spark';s.style.left=(5+Math.random()*90)+'%';s.style.top=(4+Math.random()*70)+'%';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--dy',(Math.random()*150-75)+'px');s.style.animationDelay=(Math.random()*3)+'s';f.appendChild(s)}}fireworks();
+function tickYear(){let now=new Date(),target=new Date('2027-01-01T00:00:00');let ms=target-now;if(ms<=0){$('countdown').textContent='2027 IS HERE!';return}let days=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;$('countdown').textContent=days+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+setInterval(tickYear,1000);tickYear();buildTeamInputs();
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'&&/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='Escape'){closeQuestion();return}if(!$('questionModal').classList.contains('show'))return;if(e.code==='Space'){e.preventDefault();if($('revealBtn').style.display!=='none')revealAnswer()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){let sel=$('scoreTeam');sel.selectedIndex=(sel.selectedIndex+(e.key==='ArrowRight'?1:-1)+teams.length)%teams.length}
+if(/^[1-6]$/.test(e.key)){let i=Number(e.key)-1;if(i<teams.length){if(current&&current.isFinal){let w=Math.max(0,Math.min(teams[i].score,Number($('finalWager'+i)?.value)||0));finalScore(i,w,!e.shiftKey)}else if(current){award(i,!e.shiftKey)}}}});
+</script>
+</body></html>
